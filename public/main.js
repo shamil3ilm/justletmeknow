@@ -1,7 +1,8 @@
 (function () {
-  /* Single source of truth for the displayed person name across the page */
+  /* Single source of truth for display name and contact email across the page */
   const SITE_CONFIG = {
     personName: 'Mohamed Shamil',
+    email: 'mhmdshamil03@gmail.com',
   };
 
   if (SITE_CONFIG.personName) {
@@ -16,6 +17,18 @@
     ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach(function (sel) {
       const tag = document.querySelector(sel);
       if (tag) tag.setAttribute('content', 'just let me know. | ' + SITE_CONFIG.personName);
+    });
+  }
+
+  if (SITE_CONFIG.email) {
+    document.querySelectorAll('[data-email-link]').forEach(function (el) {
+      el.setAttribute('href', 'mailto:' + SITE_CONFIG.email);
+      if (el.hasAttribute('data-email-label')) {
+        el.setAttribute('aria-label', 'Email ' + SITE_CONFIG.email);
+      }
+    });
+    document.querySelectorAll('[data-email-text]').forEach(function (el) {
+      el.textContent = SITE_CONFIG.email;
     });
   }
 
