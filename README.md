@@ -1,17 +1,34 @@
 # just let me know.
 
-Homepage for **justletmeknow.app**.
+Central digital identity and personal brand website of **Mohamed Shamil Abdul Salam** at **[justletmeknow.app](https://justletmeknow.app/)**.
 
-A single static page: plain HTML and CSS, no build step. Open `public/index.html` in a browser, or serve the folder:
+The site pairs with Mohamed Shamil's personal site at **[mohamedshamil.justletmeknow.app](https://mohamedshamil.justletmeknow.app/)**, keeping both deployments independent.
+
+## Structure
+
+Plain static HTML, CSS, and JavaScript with no build step:
+
+- `public/index.html` — personal brand page (`Perspective`, `Focus`, `Direction`, `Connect`)
+- `public/styles.css` — editorial layout, responsive rules, and print styles
+- `public/main.js` — light/dark theme toggle, header scroll state, mobile navigation drawer, and scrollspy
+- `public/favicon.svg` — brand icon
+- `public/robots.txt` & `public/sitemap.xml` — search indexing metadata
+- `wrangler.jsonc` — Cloudflare Workers static-assets deployment config
+
+## Run locally
+
+Open `public/index.html` in a browser, or serve the `public` directory locally:
 
 ```bash
 python -m http.server 8000 -d public
 ```
 
-Deploy (Cloudflare Workers static assets, custom domains `justletmeknow.app` + `www`):
+## Deploy
+
+Deployed via Cloudflare Workers static assets to `justletmeknow.app` and `www.justletmeknow.app`:
 
 ```bash
 wrangler deploy
 ```
 
-Typeface: Plus Jakarta Sans (loaded from Google Fonts).
+Typefaces: Plus Jakarta Sans and IBM Plex Mono (loaded from Google Fonts).
