@@ -1,6 +1,6 @@
 # just let me know.
 
-Central digital identity and personal brand website of **Mohamed Shamil Abdul Salam** at **[justletmeknow.app](https://justletmeknow.app/)**.
+Central digital identity and personal brand website of **Mohamed Shamil** at **[justletmeknow.app](https://justletmeknow.app/)**.
 
 The site pairs with Mohamed Shamil's personal site at **[mohamedshamil.justletmeknow.app](https://mohamedshamil.justletmeknow.app/)**, keeping both deployments independent.
 
@@ -8,12 +8,12 @@ The site pairs with Mohamed Shamil's personal site at **[mohamedshamil.justletme
 
 Plain static HTML, CSS, and JavaScript with no build step:
 
-- `public/index.html` — personal brand page (`Perspective`, `Focus`, `Direction`, `Connect`)
-- `public/styles.css` — editorial layout, responsive rules, and print styles
-- `public/main.js` — light/dark theme toggle, header scroll state, mobile navigation drawer, and scrollspy
-- `public/favicon.svg` — brand icon
-- `public/robots.txt` & `public/sitemap.xml` — search indexing metadata
-- `wrangler.jsonc` — Cloudflare Workers static-assets deployment config
+- `public/index.html` - personal brand page (`Perspective`, `Focus`, `Direction`, `Connect`)
+- `public/styles.css` - editorial layout, responsive rules, and print styles
+- `public/main.js` - single `SITE_CONFIG.personName` variable, light/dark theme toggle, header scroll state, mobile navigation drawer, and scrollspy
+- `public/favicon.svg` - brand icon
+- `public/robots.txt` & `public/sitemap.xml` - search indexing metadata
+- `wrangler.jsonc` - Cloudflare Workers static-assets deployment config
 
 ## Run locally
 

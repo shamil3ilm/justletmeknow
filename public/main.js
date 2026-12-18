@@ -1,4 +1,24 @@
 (function () {
+  /* Single source of truth for the displayed person name across the page */
+  const SITE_CONFIG = {
+    personName: 'Mohamed Shamil',
+  };
+
+  if (SITE_CONFIG.personName) {
+    document.querySelectorAll('[data-person-name]').forEach(function (el) {
+      el.textContent = SITE_CONFIG.personName;
+    });
+    document.title = 'just let me know. | ' + SITE_CONFIG.personName;
+
+    const authorMeta = document.querySelector('meta[name="author"]');
+    if (authorMeta) authorMeta.setAttribute('content', SITE_CONFIG.personName);
+
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach(function (sel) {
+      const tag = document.querySelector(sel);
+      if (tag) tag.setAttribute('content', 'just let me know. | ' + SITE_CONFIG.personName);
+    });
+  }
+
   const root = document.documentElement;
   const header = document.getElementById('site-header');
 
